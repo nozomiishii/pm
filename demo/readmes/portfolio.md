@@ -26,7 +26,14 @@ Open `http://localhost:4321` to view it.
 | --------------- | ---------------------- |
 | `bun run dev`   | Start the dev server   |
 | `bun run build` | Build the site         |
-| `bun run check` | Run typecheck and lint |
+
+Personal portfolio site.
+
+## Getting started
+
+```sh
+bun install
+bun run dev
 
 ## License
 
