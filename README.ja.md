@@ -60,7 +60,7 @@ pm uninstall
 
 ### pm --help
 
-```
+```text
 Usage: pm [options] [command]
 
 Commands:
@@ -130,11 +130,11 @@ source "$HOME/.pm/pm.zsh"
 
 pm は `projects.json` ファイルからプロジェクト情報を読み込みます。`PM_CONFIG` を省略した場合は [VS Code Project Manager](https://marketplace.visualstudio.com/items?itemName=alefragnani.project-manager) のデフォルトパスを参照します。
 
-| OS | デフォルトパス |
-| --- | --- |
-| macOS | `~/Library/Application Support/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
-| Linux | `~/.config/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
-| Windows | `%APPDATA%/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
+| OS      | デフォルトパス                                                                                    |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| macOS   | `~/Library/Application Support/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
+| Linux   | `~/.config/Code/User/globalStorage/alefragnani.project-manager/projects.json`                     |
+| Windows | `%APPDATA%/Code/User/globalStorage/alefragnani.project-manager/projects.json`                     |
 
 `--config` フラグで一時的にパスを指定することもできます。
 
@@ -163,7 +163,7 @@ pm() {
 
 [Ghostty](https://ghostty.org) を使っている場合、設定ファイルに次の行を追加するとキーバインド一発で `pm` を起動できます。
 
-```
+```ini
 keybind = super+alt+j=text:pm\n
 ```
 
@@ -175,8 +175,10 @@ keybind = super+alt+j=text:pm\n
 
 pm は以下のプロジェクトから大きな影響を受けています。僕の生産性を上げてくれて本当にありがとうございます
 
-- [VS Code Project Manager](https://marketplace.visualstudio.com/items?itemName=alefragnani.project-manager) — `projects.json` ベースのプロジェクト切り替えを切り開いた拡張機能です。最高で最高です。
-- [Raycast VSCode Project Manager](https://www.raycast.com/MarkusLanger/vscode-project-manager) — RaycastからVS Code Project Managerが使えます。アメージングです。
+- [VS Code Project Manager](https://marketplace.visualstudio.com/items?itemName=alefragnani.project-manager)
+  - `projects.json` ベースのプロジェクト切り替えを切り開いた拡張機能です。最高で最高です。
+- [Raycast VSCode Project Manager](https://www.raycast.com/MarkusLanger/vscode-project-manager)
+  - Raycast から VS Code Project Manager が使えます。アメージングです。
 
 ## License
 
