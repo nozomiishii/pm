@@ -26,7 +26,7 @@ OIDC で短命トークンを自動発行する仕組み。シークレット管
 
 設定は npm の Web UI から行うが、パッケージが存在しないと設定できない。設定より先に publish する必要があるので、最初の 1 回だけローカルから publish する。
 
-```
+```text
 1 回目      ローカルから npm publish
               → npm にパッケージができる
               → Trusted Publishers を設定 (Web UI)
@@ -60,7 +60,7 @@ OIDC で短命トークンを自動発行する仕組み。シークレット管
 
 ## CI ワークフロー（release.yaml）
 
-```
+```text
 release-please → リリース作成 → npm-publish ジョブ実行 → npm publish
 ```
 

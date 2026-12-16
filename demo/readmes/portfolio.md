@@ -1,13 +1,6 @@
 # portfolio
 
-Personal portfolio site, built with Astro.
-
-## Stack
-
-- **Framework**: Astro 5
-- **Styling**: Tailwind CSS
-- **Content**: MDX
-- **Hosting**: Cloudflare Pages
+Personal portfolio site.
 
 ## Getting started
 
@@ -15,16 +8,6 @@ Personal portfolio site, built with Astro.
 bun install
 bun run dev
 ```
-
-Open `http://localhost:4321` to view it.
-
-## Scripts
-
-| Command         | Description             |
-| --------------- | ----------------------- |
-| `bun run dev`   | Start the dev server    |
-| `bun run build` | Build the site          |
-| `bun run check` | Run typecheck and lint  |
 
 ## License
 

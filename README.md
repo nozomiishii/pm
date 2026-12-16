@@ -60,7 +60,7 @@ Removes the binary, config files, and `.zshrc` entries.
 
 ### pm --help
 
-```
+```text
 Usage: pm [options] [command]
 
 Commands:
@@ -130,11 +130,11 @@ source "$HOME/.pm/pm.zsh"
 
 pm reads project data from a `projects.json` file. If `PM_CONFIG` is omitted, it defaults to the [VS Code Project Manager](https://marketplace.visualstudio.com/items?itemName=alefragnani.project-manager) config path.
 
-| OS | Default path |
-| --- | --- |
-| macOS | `~/Library/Application Support/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
-| Linux | `~/.config/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
-| Windows | `%APPDATA%/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
+| OS      | Default path                                                                                      |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| macOS   | `~/Library/Application Support/Code/User/globalStorage/alefragnani.project-manager/projects.json` |
+| Linux   | `~/.config/Code/User/globalStorage/alefragnani.project-manager/projects.json`                     |
+| Windows | `%APPDATA%/Code/User/globalStorage/alefragnani.project-manager/projects.json`                     |
 
 You can also override the path temporarily with the `--config` flag:
 
@@ -163,7 +163,7 @@ This mechanism also provides tab completion for project names.
 
 If you use [Ghostty](https://ghostty.org), add the following line to your config to launch `pm` with a single keybind.
 
-```
+```ini
 keybind = super+alt+j=text:pm\n
 ```
 
@@ -175,8 +175,10 @@ The config file path differs by OS, so see the [Configuration page in the Ghostt
 
 pm is heavily inspired by these projects. Thank you so much for boosting my productivity.
 
-- [VS Code Project Manager](https://marketplace.visualstudio.com/items?itemName=alefragnani.project-manager) — The extension that pioneered `projects.json`-based project switching. The best of the best.
-- [Raycast VSCode Project Manager](https://www.raycast.com/MarkusLanger/vscode-project-manager) — Use VS Code Project Manager from Raycast. Amazing.
+- [VS Code Project Manager](https://marketplace.visualstudio.com/items?itemName=alefragnani.project-manager)
+  - The extension that pioneered `projects.json`-based project switching. The best of the best.
+- [Raycast VSCode Project Manager](https://www.raycast.com/MarkusLanger/vscode-project-manager)
+  - Use VS Code Project Manager from Raycast. Amazing.
 
 ## License
 
