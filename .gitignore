@@ -29,4 +29,5 @@ dist
 # eslint
 .eslintcache
 
+# Worktree
 .worktrees/
