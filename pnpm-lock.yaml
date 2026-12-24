@@ -201,8 +201,8 @@ importers:
         specifier: 2.10.0
         version: 2.10.0
       '@tsdown/exe':
-        specifier: 0.23.10
-        version: 0.23.10(tsdown@0.23.11)
+        specifier: 0.23.11
+        version: 0.23.11(tsdown@0.23.11)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -220,7 +220,7 @@ importers:
         version: 0.83.0
       tsdown:
         specifier: 0.23.11
-        version: 0.23.11(@tsdown/exe@0.23.10)(tsx@4.23.16)(typescript@6.0.3)
+        version: 0.23.11(@tsdown/exe@0.23.11)(tsx@4.23.16)(typescript@6.0.3)
       tsx:
         specifier: 4.23.16
         version: 4.23.16
@@ -1527,11 +1527,11 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
-  '@tsdown/exe@0.23.10':
-    resolution: {integrity: sha512-nkBnXsbl8dN9/p83Kxk3pofT0u0024PVQ7VWWmyR8WYOLG9HcG/BWKqoREz5/XKQLxmyVnil0+jFdjyvnotIxA==}
+  '@tsdown/exe@0.23.11':
+    resolution: {integrity: sha512-Co3qp28T/g62o7iNGps/zq2pRuOwnCQicnol+A9/T3Gq6HjQh2rl9qnki+o10AeTfBgw5plC33bjV74cQHNsuw==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
-      tsdown: 0.23.10
+      tsdown: 0.23.11
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -4721,11 +4721,11 @@ snapshots:
       - supports-color
       - typescript
 
-  '@tsdown/exe@0.23.10(tsdown@0.23.11)':
+  '@tsdown/exe@0.23.11(tsdown@0.23.11)':
     dependencies:
       obug: 3.0.0
       tinyexec: 1.5.1
-      tsdown: 0.23.11(@tsdown/exe@0.23.10)(tsx@4.23.16)(typescript@6.0.3)
+      tsdown: 0.23.11(@tsdown/exe@0.23.11)(tsx@4.23.16)(typescript@6.0.3)
       verkit: 0.5.0
 
   '@tybys/wasm-util@0.10.5':
@@ -6354,7 +6354,7 @@ snapshots:
 
   ts-pattern@5.9.2: {}
 
-  tsdown@0.23.11(@tsdown/exe@0.23.10)(tsx@4.23.16)(typescript@6.0.3):
+  tsdown@0.23.11(@tsdown/exe@0.23.11)(tsx@4.23.16)(typescript@6.0.3):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -6371,7 +6371,7 @@ snapshots:
       unconfig-core: 7.5.0
       verkit: 0.5.0
     optionalDependencies:
-      '@tsdown/exe': 0.23.10(tsdown@0.23.11)
+      '@tsdown/exe': 0.23.11(tsdown@0.23.11)
       tsx: 4.23.16
       typescript: 6.0.3
     transitivePeerDependencies:
