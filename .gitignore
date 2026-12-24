@@ -22,6 +22,9 @@ lefthook-local.yaml
 build
 dist
 
+# Raycast auto-generated types
+apps/raycast/raycast-env.d.ts
+
 # Logs
 *.log
 *.log.*

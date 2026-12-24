@@ -1,0 +1,67 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "pm",
+  "version": "0.2.8",
+  "private": true,
+  "description": "Search and open Project Manager projects in Grok Build Classic View",
+  "categories": [
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "author": "nozomiishii",
+  "type": "module",
+  "scripts": {
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "eslint": "eslint --max-warnings=0 --cache",
+    "lint": "pnpm eslint",
+    "lint:fix": "pnpm eslint --fix",
+    "register": "node scripts/register.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "2.18.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nozomiishii/config": "1.0.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.0",
+    "eslint": "10.17.0",
+    "react": "19.3.1",
+    "typescript": "6.0.3"
+  },
+  "icon": "icon.png",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
+  },
+  "commands": [
+    {
+      "name": "search-projects",
+      "title": "Search Projects",
+      "subtitle": "pm",
+      "description": "Search and open projects from projects.json",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "projectsPath",
+      "type": "textfield",
+      "required": false,
+      "title": "Projects File",
+      "placeholder": "~/path/to/projects.json",
+      "description": "Path to projects.json or its directory. Defaults to projectManager.projectsLocation in VS Code settings.json."
+    }
+  ],
+  "title": "pm"
+}

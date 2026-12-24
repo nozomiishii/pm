@@ -30,6 +30,7 @@
     "logo:colorize": "pnpm -F @nozomiishii/pm run logo:colorize",
     "oxfmt": "oxfmt",
     "prepare": "lefthook install --force",
+    "raycast:register": "pnpm -F ./apps/raycast register",
     "remark": "remark --silently-ignore --no-stdout --quiet",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
