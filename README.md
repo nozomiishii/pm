@@ -187,7 +187,7 @@ pnpm install
 pnpm raycast:register
 ```
 
-With Raycast running, this registers the extension via CLI without using the `Import Extension` UI. See [docs/raycast-extension.md](docs/raycast-extension.md) for preferences and details.
+With Raycast running, this registers the extension via CLI without using the `Import Extension` UI. See [apps/raycast/README.md](apps/raycast/README.md) for preferences and details.
 
 ### Launch with a Ghostty keybind
 

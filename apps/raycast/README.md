@@ -1,13 +1,3 @@
----
-tags:
-  - raycast
-  - macos
-aliases:
-  - Raycast Extension
-  - raycast:register
-  - grok-build --classic
----
-
 # Raycast 拡張機能
 
 `projects.json` のうち `enabled: true` のプロジェクトを Raycast から検索し、`grok-build --classic` で開くローカル拡張機能。

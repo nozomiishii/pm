@@ -187,7 +187,7 @@ pnpm install
 pnpm raycast:register
 ```
 
-Raycast が起動していれば GUI の `Import Extension` なしで登録が完了します。設定項目や設計の詳細は [docs/raycast-extension.md](docs/raycast-extension.md) を参照してください。
+Raycast が起動していれば GUI の `Import Extension` なしで登録が完了します。設定項目や設計の詳細は [apps/raycast/README.md](apps/raycast/README.md) を参照してください。
 
 ### Ghostty のキーバインドで一発起動
 
