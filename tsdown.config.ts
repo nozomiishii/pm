@@ -5,7 +5,7 @@ const nodeVersion = packageJson.devEngines.runtime.version;
 
 const shared = defineConfig({
   entry: ["src/cli.ts"],
-  loader: { ".ascii": "text" },
+  loader: { ".ascii": "text", ".zsh": "text" },
 });
 
 export default defineConfig([

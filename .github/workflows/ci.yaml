@@ -79,6 +79,8 @@ jobs:
         run: |
           pnpm build
           node dist/cli.mjs --version
+          init_script="$(node dist/cli.mjs init zsh)"
+          grep -q 'pm()' <<< "$init_script"
 
   required:
     # name 変更時は infra 側の required_status_checks も更新する
