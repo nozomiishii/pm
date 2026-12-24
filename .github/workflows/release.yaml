@@ -20,12 +20,14 @@ jobs:
   release-please:
     permissions: {}
     uses: nozomiishii/workflows/.github/workflows/release-please.yaml@b57c0fa6c3e725138cc40e0aa0d9a9d0ad8332e9 # v5.0.0
+    with:
+      tag-component: apps/cli
     secrets:
       OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
   build-and-release:
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: needs.release-please.outputs.releases_created == 'true' && needs.release-please.outputs.tag_name != ''
     # macOS runner required: tsdown ad-hoc signs darwin binaries via `codesign`, which
     # exists only on macOS. On Linux it downgrades the failure to a warning and ships
     # unsigned binaries that Apple Silicon kills on exec. Linux targets cross-build here.
@@ -57,30 +59,30 @@ jobs:
 
       - name: Rename binaries
         run: |
-          mv build/cli-darwin-x64 build/pm-darwin-x64
-          mv build/cli-darwin-arm64 build/pm-darwin-arm64
-          mv build/cli-linux-x64 build/pm-linux-x64
-          mv build/cli-linux-arm64 build/pm-linux-arm64
+          mv apps/cli/build/cli-darwin-x64 apps/cli/build/pm-darwin-x64
+          mv apps/cli/build/cli-darwin-arm64 apps/cli/build/pm-darwin-arm64
+          mv apps/cli/build/cli-linux-x64 apps/cli/build/pm-linux-x64
+          mv apps/cli/build/cli-linux-arm64 apps/cli/build/pm-linux-arm64
 
       - name: Verify darwin binaries are signed
         run: |
-          codesign --verify build/pm-darwin-x64
-          codesign --verify build/pm-darwin-arm64
+          codesign --verify apps/cli/build/pm-darwin-x64
+          codesign --verify apps/cli/build/pm-darwin-arm64
 
       - name: Copy release assets
         run: |
-          cp src/pm.zsh build/pm.zsh
-          cp src/logo/logo-color.ascii build/logo-color.ascii
+          cp apps/cli/src/pm.zsh apps/cli/build/pm.zsh
+          cp apps/cli/src/logo/logo-color.ascii apps/cli/build/logo-color.ascii
 
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
-        run: gh release upload "$TAG_NAME" build/*
+        run: gh release upload "$TAG_NAME" apps/cli/build/*
 
   npm-publish:
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: needs.release-please.outputs.releases_created == 'true' && needs.release-please.outputs.tag_name != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -103,4 +105,4 @@ jobs:
         run: pnpm install
 
       - name: Publish to npm
-        run: pnpm publish --no-git-checks
+        run: pnpm --dir apps/cli publish --no-git-checks

@@ -1,0 +1,53 @@
+{
+  "name": "@nozomiishii/pm",
+  "version": "0.2.8",
+  "description": "Project manager CLI — jump to projects via fzf",
+  "homepage": "https://github.com/nozomiishii/pm#readme",
+  "bugs": {
+    "url": "https://github.com/nozomiishii/pm/issues"
+  },
+  "license": "MIT",
+  "author": "Nozomi Ishii",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nozomiishii/pm.git",
+    "directory": "apps/cli"
+  },
+  "bin": {
+    "pm": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist/cli.mjs",
+    "src/pm.zsh"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown -F lib",
+    "build:exe": "tsdown -F exe",
+    "dev": "tsx src/cli.ts",
+    "eslint": "eslint --max-warnings=0 --cache",
+    "lint": "pnpm eslint",
+    "lint:fix": "pnpm eslint --fix",
+    "logo:colorize": "tsx src/logo/create-logo-color.ts",
+    "prepublishOnly": "pnpm build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@nozomiishii/config": "1.0.1",
+    "@tsdown/exe": "0.23.11",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "tsdown": "0.23.11",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

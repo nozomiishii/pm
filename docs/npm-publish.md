@@ -10,10 +10,10 @@ bunx @nozomiishii/pm
 
 ## ビルド
 
-`package.json` の `prepublishOnly` に記述しており、`npm publish` 時に自動実行される。
+`apps/cli/package.json` の `prepublishOnly` に記述しており、publish 時に自動実行される。
 
 ```sh
-bun build src/cli.ts --outfile dist/cli.js --target=node
+pnpm -F @nozomiishii/pm build
 ```
 
 - TypeScript を単一の Node.js 互換 JS にバンドル
@@ -46,7 +46,7 @@ OIDC で短命トークンを自動発行する仕組み。シークレット管
 - 初回 publish を実行する
 
   ```sh
-  npm publish --no-provenance
+  pnpm --dir apps/cli publish --no-provenance
   ```
 
   `--no-provenance` は `package.json` の `publishConfig.provenance: true` を上書きして provenance を無効化する。provenance は「どの CI のどのワークフローからビルドされたか」を OIDC で証明する仕組みで、CI 環境（GitHub Actions 等）でしか生成できない。ローカルから publish する場合はこのフラグが必要。
@@ -66,10 +66,10 @@ release-please → リリース作成 → npm-publish ジョブ実行 → npm pu
 
 - `.npmrc` は用意しない。publish 先は pnpm 既定の `https://registry.npmjs.org/` で、pnpm 11 の OIDC は `ACTIONS_ID_TOKEN_REQUEST_*` だけを読む（[pnpm v11.1.3](https://github.com/pnpm/pnpm/releases/tag/v11.1.3)）
 - `id-token: write` 権限は OIDC トークン生成（Trusted Publishers / provenance）に必要
-- `publishConfig` は `package.json` に記述しており、CI の `npm publish` にフラグは不要
+- `publishConfig` は `apps/cli/package.json` に記述しており、CI の `pnpm --dir apps/cli publish --no-git-checks` にフラグは不要
 
 ```jsonc
-// package.json
+// apps/cli/package.json
 "publishConfig": {
   "access": "public",    // スコープ付きパッケージはデフォルト private のため必要
   "provenance": true     // ビルド元のリポジトリ・ワークフローを証明する署名を付与
