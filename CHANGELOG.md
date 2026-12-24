@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.8](https://github.com/nozomiishii/pm/compare/v0.2.7...v0.2.8) (2026-12-24)
+
+
+### Features
+
+* add pm init zsh subcommand ([#437](https://github.com/nozomiishii/pm/issues/437)) ([3fc563c](https://github.com/nozomiishii/pm/commit/3fc563c6d312ce6ed03506f633fb4b60f4c2b1a9))
+
 ## [0.2.7](https://github.com/nozomiishii/pm/compare/v0.2.6...v0.2.7) (2026-10-13)
 
 ### Bug Fixes
