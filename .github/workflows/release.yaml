@@ -57,26 +57,26 @@ jobs:
 
       - name: Rename binaries
         run: |
-          mv build/cli-darwin-x64 build/pm-darwin-x64
-          mv build/cli-darwin-arm64 build/pm-darwin-arm64
-          mv build/cli-linux-x64 build/pm-linux-x64
-          mv build/cli-linux-arm64 build/pm-linux-arm64
+          mv apps/cli/build/cli-darwin-x64 apps/cli/build/pm-darwin-x64
+          mv apps/cli/build/cli-darwin-arm64 apps/cli/build/pm-darwin-arm64
+          mv apps/cli/build/cli-linux-x64 apps/cli/build/pm-linux-x64
+          mv apps/cli/build/cli-linux-arm64 apps/cli/build/pm-linux-arm64
 
       - name: Verify darwin binaries are signed
         run: |
-          codesign --verify build/pm-darwin-x64
-          codesign --verify build/pm-darwin-arm64
+          codesign --verify apps/cli/build/pm-darwin-x64
+          codesign --verify apps/cli/build/pm-darwin-arm64
 
       - name: Copy release assets
         run: |
-          cp src/pm.zsh build/pm.zsh
-          cp src/logo/logo-color.ascii build/logo-color.ascii
+          cp apps/cli/src/pm.zsh apps/cli/build/pm.zsh
+          cp apps/cli/src/logo/logo-color.ascii apps/cli/build/logo-color.ascii
 
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
-        run: gh release upload "$TAG_NAME" build/*
+        run: gh release upload "$TAG_NAME" apps/cli/build/*
 
   npm-publish:
     needs: release-please
@@ -103,4 +103,4 @@ jobs:
         run: pnpm install
 
       - name: Publish to npm
-        run: pnpm publish --no-git-checks
+        run: pnpm --dir apps/cli publish --no-git-checks

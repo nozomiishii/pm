@@ -191,15 +191,6 @@ importers:
       '@nozomiishii/config':
         specifier: 1.0.1
         version: 1.0.1(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3))(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(lefthook@2.3.3)(oxfmt@0.84.0)(remark-cli@12.0.1(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
-      '@tsdown/exe':
-        specifier: 0.23.11
-        version: 0.23.11(tsdown@0.23.11)
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
       lefthook:
         specifier: 2.3.3
         version: 2.3.3
@@ -212,6 +203,24 @@ importers:
       remark-cli:
         specifier: 12.0.1
         version: 12.0.1(supports-color@9.4.0)
+
+  apps/cli:
+    devDependencies:
+      '@nozomiishii/config':
+        specifier: 1.0.1
+        version: 1.0.1(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3))(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(lefthook@2.3.3)(oxfmt@0.84.0)(remark-cli@12.0.1(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
+      '@tsdown/exe':
+        specifier: 0.23.11
+        version: 0.23.11(tsdown@0.23.11)
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+      eslint:
+        specifier: 10.17.0
+        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
+      node:
+        specifier: runtime:26.15.1
+        version: runtime:26.15.1
       tsdown:
         specifier: 0.23.11
         version: 0.23.11(@tsdown/exe@0.23.11)(tsx@4.23.16)(typescript@6.0.3)

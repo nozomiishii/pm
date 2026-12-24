@@ -1,7 +1,7 @@
 import { defineConfig } from "tsdown";
-import packageJson from "./package.json" with { type: "json" };
+import rootPackageJson from "../../package.json" with { type: "json" };
 
-const nodeVersion = packageJson.devEngines.runtime.version;
+const nodeVersion = rootPackageJson.devEngines.runtime.version;
 
 const shared = defineConfig({
   entry: ["src/cli.ts"],

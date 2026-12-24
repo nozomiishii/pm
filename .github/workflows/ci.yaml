@@ -34,14 +34,12 @@ jobs:
         with:
           filters: |
             src:
-              - 'src/**'
+              - 'apps/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
               - 'mise.toml'
               - 'mise.lock'
-              - 'tsconfig.json'
-              - 'tsdown.config.ts'
-              - 'eslint.config.ts'
               - 'oxfmt.config.ts'
 
   test:
@@ -78,8 +76,8 @@ jobs:
       - name: Build and smoke-test the CLI
         run: |
           pnpm build
-          node dist/cli.mjs --version
-          init_script="$(node dist/cli.mjs init zsh)"
+          node apps/cli/dist/cli.mjs --version
+          init_script="$(node apps/cli/dist/cli.mjs init zsh)"
           grep -q 'pm()' <<< "$init_script"
 
   required:

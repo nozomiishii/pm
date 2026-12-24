@@ -1,7 +1,8 @@
 {
-  "name": "@nozomiishii/pm",
+  "name": "pm",
   "version": "0.2.8",
-  "description": "Project manager CLI — jump to projects via fzf",
+  "private": true,
+  "description": "Project manager — CLI and extensions",
   "homepage": "https://github.com/nozomiishii/pm#readme",
   "bugs": {
     "url": "https://github.com/nozomiishii/pm/issues"
@@ -12,54 +13,34 @@
     "type": "git",
     "url": "git+https://github.com/nozomiishii/pm.git"
   },
-  "bin": {
-    "pm": "./dist/cli.mjs"
-  },
-  "files": [
-    "dist/cli.mjs",
-    "src/pm.zsh"
-  ],
   "type": "module",
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
   "scripts": {
-    "build": "tsdown -F lib",
-    "build:exe": "tsdown -F exe",
+    "build": "pnpm -r build",
+    "build:exe": "pnpm -F @nozomiishii/pm run build:exe",
     "demo": "docker run --rm -v \"$(pwd)\":/vhs pm-vhs",
     "demo:all": "bash demo/create.sh",
     "demo:logo": "docker run --rm -v \"$(pwd)\":/vhs pm-vhs demo/logo.tape",
-    "dev": "tsx src/cli.ts",
-    "eslint": "eslint --max-warnings=0 --cache",
+    "dev": "pnpm -F @nozomiishii/pm dev",
     "format": "pnpm oxfmt . --check",
     "format:fix": "pnpm oxfmt .",
     "install:local": "bash install.sh",
-    "lint": "pnpm eslint",
-    "lint:fix": "pnpm eslint --fix",
+    "lint": "pnpm -r lint",
+    "lint:fix": "pnpm -r lint:fix",
     "lint:md": "pnpm remark .",
-    "logo:colorize": "tsx src/logo/create-logo-color.ts",
+    "logo:colorize": "pnpm -F @nozomiishii/pm run logo:colorize",
     "oxfmt": "oxfmt",
     "prepare": "lefthook install --force",
-    "prepublishOnly": "pnpm build",
     "remark": "remark --silently-ignore --no-stdout --quiet",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
     "uninstall:local": "bash uninstall.sh"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@nozomiishii/config": "1.0.1",
-    "@tsdown/exe": "0.23.11",
-    "@types/node": "26.6.12",
-    "eslint": "10.17.0",
     "lefthook": "2.3.3",
     "oxfmt": "0.84.0",
-    "remark-cli": "12.0.1",
-    "tsdown": "0.23.11",
-    "tsx": "4.23.16",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "remark-cli": "12.0.1"
   },
   "devEngines": {
     "packageManager": {
