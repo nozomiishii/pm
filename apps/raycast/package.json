@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@raycast/api": "2.18.1"
+    "@raycast/api": "2.18.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@nozomiishii/config": "1.0.1",
