@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { colorizeLogo } from "./colorize-logo.js";
 
+const ESC = "\u{1B}";
+
 describe("colorizeLogo", () => {
   // 各行に ANSI カラーコードが付与される
   test("wraps each line with ANSI 24-bit color codes", () => {
@@ -9,8 +11,8 @@ describe("colorizeLogo", () => {
     const lines = result.split("\n");
 
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toBe("\u{1B}[38;2;120;180;255mline1\u{1B}[0m");
-    expect(lines[1]).toBe("\u{1B}[38;2;100;160;245mline2\u{1B}[0m");
+    expect(lines[0]).toBe(`${ESC}[38;2;120;180;255mline1${ESC}[0m`);
+    expect(lines[1]).toBe(`${ESC}[38;2;100;160;245mline2${ESC}[0m`);
   });
 
   // 空行はスキップされる
@@ -32,7 +34,7 @@ describe("colorizeLogo", () => {
 
     // 10行目以降は同じ色 (10, 50, 185)
     for (let i = 9; i < 15; i++) {
-      expect(outputLines[i]).toContain("\u{1B}[38;2;10;50;185m");
+      expect(outputLines[i]).toContain(`${ESC}[38;2;10;50;185m`);
     }
   });
 

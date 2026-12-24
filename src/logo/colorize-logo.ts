@@ -1,3 +1,5 @@
+const ESC = "\u{1B}";
+
 const BLUE_GRADIENT: [number, number, number][] = [
   [120, 180, 255],
   [100, 160, 245],
@@ -19,7 +21,7 @@ export function colorizeLogo(text: string): string {
       const color = BLUE_GRADIENT.at(Math.min(i, BLUE_GRADIENT.length - 1)) ?? [10, 50, 185];
       const [r, g, b] = color;
 
-      return `\u{1B}[38;2;${String(r)};${String(g)};${String(b)}m${line}\u{1B}[0m`;
+      return `${ESC}[38;2;${String(r)};${String(g)};${String(b)}m${line}${ESC}[0m`;
     })
     .join("\n");
 }
