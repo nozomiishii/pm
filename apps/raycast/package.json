@@ -1,6 +1,7 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "pm",
+  "version": "0.2.8",
   "private": true,
   "description": "Search and open Project Manager projects in Grok Build Classic View",
   "categories": [
