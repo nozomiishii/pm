@@ -42,10 +42,28 @@ curl -fsSL https://raw.githubusercontent.com/nozomiishii/pm/main/install.sh | ba
 
 ターミナルを再起動するか、`source ~/.zshrc` を実行すると`pm`が使えるようになります。
 
+### mise
+
+```sh
+mise use -g github:nozomiishii/pm
+```
+
+`~/.zshrc` の `mise activate zsh` と `compinit` の後に次を追加してください。
+
+```sh
+eval "$(pm init zsh)"
+```
+
 ### npm
 
 ```sh
 npm install -g @nozomiishii/pm
+```
+
+`~/.zshrc` の `compinit` の後に次を追加してください。
+
+```sh
+eval "$(pm init zsh)"
 ```
 
 ## Uninstall
@@ -65,6 +83,7 @@ Usage: pm [options] [command]
 
 Commands:
   cd [name]                    Jump to a project (fzf if no name given)
+  init <shell>                 Print shell integration script (zsh)
   ls                           List project names
   logo                         Display the pm logo
   uninstall                    Uninstall pm from your system
@@ -142,9 +161,9 @@ pm は `projects.json` ファイルからプロジェクト情報を読み込み
 pm --config ./projects.json ls
 ```
 
-### source "$HOME/.pm/pm.zsh"
+### シェルラッパー（`pm init zsh` / `pm.zsh`）
 
-`pm` バイナリは別プロセスで実行されるため、バイナリ内で `cd` しても呼び出し元のシェルのディレクトリは変わりません。`source "$HOME/.pm/pm.zsh"` で読み込まれるシェル関数が、バイナリの出力がディレクトリだった場合に現在のシェルで `cd` を実行します。
+`pm` バイナリは別プロセスで実行されるため、バイナリ内で `cd` しても呼び出し元のシェルのディレクトリは変わりません。`eval "$(pm init zsh)"`（`install.sh` 経由の場合は `source "$HOME/.pm/pm.zsh"`）で読み込まれるシェル関数が、バイナリの出力がディレクトリだった場合に現在のシェルで `cd` を実行します。
 
 ```sh
 # pm.zsh がやっていること (簡略版)

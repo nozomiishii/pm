@@ -42,10 +42,28 @@ The `pm` binary is downloaded to `~/.pm/bin/pm`, and the wrapper script that cal
 
 Restart your terminal or run `source ~/.zshrc` to start using pm.
 
+### mise
+
+```sh
+mise use -g github:nozomiishii/pm
+```
+
+Add the following to your `~/.zshrc` (after `mise activate zsh` and `compinit`):
+
+```sh
+eval "$(pm init zsh)"
+```
+
 ### npm
 
 ```sh
 npm install -g @nozomiishii/pm
+```
+
+Add the following to your `~/.zshrc` (after `compinit`):
+
+```sh
+eval "$(pm init zsh)"
 ```
 
 ## Uninstall
@@ -65,6 +83,7 @@ Usage: pm [options] [command]
 
 Commands:
   cd [name]                    Jump to a project (fzf if no name given)
+  init <shell>                 Print shell integration script (zsh)
   ls                           List project names
   logo                         Display the pm logo
   uninstall                    Uninstall pm from your system
@@ -142,9 +161,9 @@ You can also override the path temporarily with the `--config` flag:
 pm --config ./projects.json ls
 ```
 
-### source "$HOME/.pm/pm.zsh"
+### Shell wrapper (`pm init zsh` / `pm.zsh`)
 
-The `pm` binary runs as a separate process, so `cd` inside the binary cannot change the calling shell's directory. The shell function loaded by `source "$HOME/.pm/pm.zsh"` runs `cd` in the current shell when the binary outputs a directory path.
+The `pm` binary runs as a separate process, so `cd` inside the binary cannot change the calling shell's directory. The shell function loaded by `eval "$(pm init zsh)"` (or `source "$HOME/.pm/pm.zsh"` when installed via `install.sh`) runs `cd` in the current shell when the binary outputs a directory path.
 
 ```sh
 # What pm.zsh does (simplified)

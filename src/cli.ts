@@ -7,7 +7,9 @@ import packageJson from "../package.json";
 import { expandHome } from "./expand-home.js";
 import { filterProjects } from "./filter-projects.js";
 import { findProject } from "./find-project.js";
+import { formatInitScript } from "./init-shell.js";
 import LOGO_COLOR from "./logo/logo-color.ascii" with { type: "text" };
+import PM_ZSH from "./pm.zsh" with { type: "text" };
 import { stripEmojiLabel } from "./strip-emoji-label.js";
 
 class ExitError extends Error {
@@ -56,6 +58,7 @@ function usage(): void {
 
 Commands:
   cd [name]                    Jump to a project (fzf if no name given)
+  init <shell>                 Print shell integration script (zsh)
   ls                           List project names
   logo                         Display the pm logo
   uninstall                    Uninstall pm from your system
@@ -68,7 +71,7 @@ Options:
 Running \`pm\` without a command opens the fzf picker.\n`);
 }
 
-const SUBCOMMANDS = new Set(["cd", "logo", "ls", "uninstall"]);
+const SUBCOMMANDS = new Set(["cd", "init", "logo", "ls", "uninstall"]);
 
 function fzfSelect(projects: Project[]): Promise<Project | undefined> {
   return new Promise((resolve, reject) => {
@@ -187,6 +190,16 @@ async function main() {
 
   if (args.help) {
     usage();
+
+    return;
+  }
+
+  if (args.subcommand === "init") {
+    try {
+      process.stdout.write(formatInitScript(args.rest, { zsh: PM_ZSH }));
+    } catch (error: unknown) {
+      throw new ExitError(error instanceof Error ? error.message : String(error), 1);
+    }
 
     return;
   }

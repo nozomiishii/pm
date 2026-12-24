@@ -1,14 +1,14 @@
 # pm — project manager shell wrapper
-# Source this file from .zshrc to enable `pm` and tab completion.
+# Load via: eval "$(pm init zsh)"
 #
-# Required:
-#   export PM_CONFIG="$HOME/Code/nozomiishii/workspaces/projects.json"
+# Optional:
+#   export PM_CONFIG="$HOME/path/to/projects.json"
 
 pm() {
   local output
   output="$(command pm "$@")" || return
   case "${1:-}" in
-    ls|create-workspace|--help)
+    init|ls|create-workspace|--help)
       printf '%s\n' "$output"
       ;;
     *)
@@ -23,4 +23,6 @@ _pm() {
   compadd -a names
 }
 
-compdef _pm pm
+if (( $+functions[compdef] )); then
+  compdef _pm pm
+fi

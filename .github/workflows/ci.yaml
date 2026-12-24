@@ -79,6 +79,7 @@ jobs:
         run: |
           pnpm build
           node dist/cli.mjs --version
+          node dist/cli.mjs init zsh | grep -q 'pm()'
 
   required:
     # name 変更時は infra 側の required_status_checks も更新する
