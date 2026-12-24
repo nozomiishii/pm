@@ -20,14 +20,12 @@ jobs:
   release-please:
     permissions: {}
     uses: nozomiishii/workflows/.github/workflows/release-please.yaml@b57c0fa6c3e725138cc40e0aa0d9a9d0ad8332e9 # v5.0.0
-    with:
-      tag-component: apps/cli
     secrets:
       OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
   build-and-release:
     needs: release-please
-    if: needs.release-please.outputs.releases_created == 'true' && needs.release-please.outputs.tag_name != ''
+    if: needs.release-please.outputs.release_created == 'true'
     # macOS runner required: tsdown ad-hoc signs darwin binaries via `codesign`, which
     # exists only on macOS. On Linux it downgrades the failure to a warning and ships
     # unsigned binaries that Apple Silicon kills on exec. Linux targets cross-build here.
@@ -82,7 +80,7 @@ jobs:
 
   npm-publish:
     needs: release-please
-    if: needs.release-please.outputs.releases_created == 'true' && needs.release-please.outputs.tag_name != ''
+    if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
