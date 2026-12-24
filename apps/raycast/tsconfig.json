@@ -1,0 +1,8 @@
+{
+  "extends": "@nozomiishii/config/tsconfig",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "*.config.ts", "raycast-env.d.ts"]
+}

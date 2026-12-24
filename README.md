@@ -178,6 +178,17 @@ This mechanism also provides tab completion for project names.
 
 ## Tips
 
+### Raycast extension (macOS)
+
+A minimal local Raycast extension is included under [apps/raycast/](./apps/raycast) to search `enabled: true` projects from `projects.json` and open them with `grok-build --classic`.
+
+```sh
+pnpm install
+pnpm raycast:register
+```
+
+With Raycast running, this registers the extension via CLI without using the `Import Extension` UI. See [docs/raycast-extension.md](docs/raycast-extension.md) for preferences and details.
+
 ### Launch with a Ghostty keybind
 
 If you use [Ghostty](https://ghostty.org), add the following line to your config to launch `pm` with a single keybind.

@@ -178,6 +178,17 @@ pm() {
 
 ## Tips
 
+### Raycast 拡張機能（macOS）
+
+`projects.json` の `enabled: true` なプロジェクトを Raycast から検索し、`grok-build --classic` で開くローカル拡張を [apps/raycast/](./apps/raycast) に同梱しています。
+
+```sh
+pnpm install
+pnpm raycast:register
+```
+
+Raycast が起動していれば GUI の `Import Extension` なしで登録が完了します。設定項目や設計の詳細は [docs/raycast-extension.md](docs/raycast-extension.md) を参照してください。
+
 ### Ghostty のキーバインドで一発起動
 
 [Ghostty](https://ghostty.org) を使っている場合、設定ファイルに次の行を追加するとキーバインド一発で `pm` を起動できます。
