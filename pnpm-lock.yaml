@@ -218,6 +218,9 @@ importers:
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
+      node:
+        specifier: runtime:26.15.1
+        version: runtime:26.15.1
       tsdown:
         specifier: 0.23.11
         version: 0.23.11(@tsdown/exe@0.23.11)(tsx@4.23.16)(typescript@6.0.3)
