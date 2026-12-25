@@ -29,7 +29,6 @@
     "lint:md": "pnpm remark .",
     "logo:colorize": "pnpm -F @nozomiishii/pm run logo:colorize",
     "oxfmt": "oxfmt",
-    "prepare": "lefthook install --force",
     "raycast:register": "pnpm -F ./apps/raycast register",
     "remark": "remark --silently-ignore --no-stdout --quiet",
     "test": "pnpm -r test",
@@ -39,7 +38,6 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@nozomiishii/config": "1.0.1",
-    "lefthook": "2.3.3",
     "oxfmt": "0.84.0",
     "remark-cli": "12.0.1"
   },
