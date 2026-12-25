@@ -2,6 +2,12 @@
 
 `apps/cli/src/pm.zsh` がバイナリ出力をうけて現在のシェルで `cd` する（バイナリ単体では親シェルを移動できないため）。
 
+## セットアップ
+
+```sh
+mise run setup
+```
+
 ## デモ（VHS）
 
 VHS はシェル起動時にプロンプト（PS1/PROMPT）をハードコードで上書きする。Dockerfile や `Env` では変更できず、`Hide` + `clear` が唯一の回避策。参照: [vhs#419](https://github.com/charmbracelet/vhs/issues/419), [vhs#130](https://github.com/charmbracelet/vhs/issues/130)。GIF 再生成は `bun run demo:all`。
