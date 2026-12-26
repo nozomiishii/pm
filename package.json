@@ -30,7 +30,7 @@
     "logo:colorize": "pnpm -F @nozomiishii/pm run logo:colorize",
     "oxfmt": "oxfmt",
     "raycast:register": "pnpm -F ./apps/raycast register",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "uninstall:local": "bash uninstall.sh"
