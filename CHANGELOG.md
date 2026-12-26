@@ -2,10 +2,9 @@
 
 ## [0.2.9](https://github.com/nozomiishii/pm/compare/v0.2.8...v0.2.9) (2026-12-26)
 
-
 ### Features
 
-* add local Raycast extension with CLI auto-registration ([#439](https://github.com/nozomiishii/pm/issues/439)) ([ac25b96](https://github.com/nozomiishii/pm/commit/ac25b9663d157d97b17f2f3da6e1b9c45a07079d))
+- add local Raycast extension with CLI auto-registration ([#439](https://github.com/nozomiishii/pm/issues/439)) ([ac25b96](https://github.com/nozomiishii/pm/commit/ac25b9663d157d97b17f2f3da6e1b9c45a07079d))
 
 ## [0.2.8](https://github.com/nozomiishii/pm/compare/v0.2.7...v0.2.8) (2026-12-24)
 
