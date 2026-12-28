@@ -38,9 +38,9 @@ sudo pacman -S fzf
 curl -fsSL https://raw.githubusercontent.com/nozomiishii/pm/main/install.sh | bash
 ```
 
-`pm`のバイナリが `~/.pm/bin/pm` にダウンロードされ、`pm`を呼び出すラッパースクリプトが `~/.pm/pm.zsh` に配置されます。`.zshrc` への設定も自動で追加されます。
+`pm` のバイナリが `${XDG_BIN_HOME:-$HOME/.local/bin}/pm` にダウンロードされ、シェルラッパーが `${XDG_CONFIG_HOME:-$HOME/.config}/pm/pm.zsh` に配置されます。`.zshrc` への設定も自動で追加されます。
 
-ターミナルを再起動するか、`source ~/.zshrc` を実行すると`pm`が使えるようになります。
+ターミナルを再起動するか、`source ~/.zshrc` を実行すると `pm` が使えるようになります。
 
 ### mise
 
@@ -72,39 +72,21 @@ eval "$(pm init zsh)"
 pm uninstall
 ```
 
-バイナリ・設定ファイル・`.zshrc` への追記をすべて削除します。
+`install.sh` で導入したバイナリ・設定ファイル・`.zshrc` への追記を削除します。`mise` や `npm` で導入した場合は各ツールでアンインストールし、`~/.zshrc` の `eval "$(pm init zsh)"` を削除してください。
 
 ## Usage
 
-### pm --help
+| コマンド | 説明 |
+| --- | --- |
+| `pm` | fzf ピッカーを開いて選択したプロジェクトへ移動する |
+| `pm cd <name>` | プロジェクト名を指定して移動する |
+| `pm ls` | プロジェクト名を一覧表示する |
 
-```text
-Usage: pm [options] [command]
-
-Commands:
-  cd [name]                    Jump to a project (fzf if no name given)
-  init <shell>                 Print shell integration script (zsh)
-  ls                           List project names
-  logo                         Display the pm logo
-  uninstall                    Uninstall pm from your system
-
-Options:
-  --config <path>              Path to projects.json (or PM_CONFIG)
-  --help                       Show this help
-  --version                    Show version
-
-Running `pm` without a command opens the fzf picker.
-```
-
-```sh
-pm --help
-```
-
-![pm --help](demo/pm-help.gif)
+すべてのコマンドとオプションは `pm --help` で確認できます。
 
 ### pm
 
-fzfピッカーを開いて、選択したプロジェクトへ移動します。
+fzf ピッカーを開いて、選択したプロジェクトへ移動します。
 
 ```sh
 pm
@@ -114,7 +96,7 @@ pm
 
 ### pm cd
 
-プロジェクト名を指定して移動します。名前を省略するとfzfが開きます。
+プロジェクト名を指定して移動します。名前を省略すると fzf が開きます。
 
 ```sh
 pm cd <name>
@@ -141,8 +123,8 @@ pm ls
 export PM_CONFIG="$HOME/path/to/projects.json"
 
 # 必須設定
-export PATH="$HOME/.pm/bin:$PATH"
-source "$HOME/.pm/pm.zsh"
+export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
+source "${XDG_CONFIG_HOME:-$HOME/.config}/pm/pm.zsh"
 ```
 
 ### PM_CONFIG
@@ -163,7 +145,7 @@ pm --config ./projects.json ls
 
 ### シェルラッパー（`pm init zsh` / `pm.zsh`）
 
-`pm` バイナリは別プロセスで実行されるため、バイナリ内で `cd` しても呼び出し元のシェルのディレクトリは変わりません。`eval "$(pm init zsh)"`（`install.sh` 経由の場合は `source "$HOME/.pm/pm.zsh"`）で読み込まれるシェル関数が、バイナリの出力がディレクトリだった場合に現在のシェルで `cd` を実行します。
+`pm` バイナリは別プロセスで実行されるため、バイナリ内で `cd` しても呼び出し元のシェルのディレクトリは変わりません。`eval "$(pm init zsh)"` または `source "${XDG_CONFIG_HOME:-$HOME/.config}/pm/pm.zsh"` で読み込まれるシェル関数が、バイナリの出力がディレクトリだった場合に現在のシェルで `cd` を実行します。
 
 ```sh
 # pm.zsh がやっていること (簡略版)
@@ -180,14 +162,7 @@ pm() {
 
 ### Raycast 拡張機能（macOS）
 
-`projects.json` の `enabled: true` なプロジェクトを Raycast から検索し、`grok-build --classic` で開くローカル拡張を [apps/raycast/](./apps/raycast) に同梱しています。
-
-```sh
-pnpm install
-pnpm raycast:register
-```
-
-Raycast が起動していれば GUI の `Import Extension` なしで登録が完了します。設定項目や設計の詳細は [apps/raycast/README.md](apps/raycast/README.md) を参照してください。
+`projects.json` からプロジェクトを検索し `grok-build --classic` で開くローカル拡張を同梱しており、導入手順と設定は [apps/raycast/README.md](apps/raycast/README.md) を参照してください。
 
 ### Ghostty のキーバインドで一発起動
 

@@ -23,7 +23,7 @@ pnpm raycast:register
 
 | 設定名 | 既定値 | 用途 |
 | --- | --- | --- |
-| Projects File | `projectManager.projectsLocation`（VS Code `settings.json`）または既定パス | `projects.json` のパスまたは親ディレクトリ（`~` 対応）。未指定時は VS Code 設定を自動で参照する |
+| Projects File | `PM_CONFIG`・VS Code `projectManager.projectsLocation`・VS Code Project Manager の既定パスの順にフォールバック | `projects.json` のパスまたは親ディレクトリ（`~` 対応） |
 
 ## 設計判断
 
