@@ -14,7 +14,7 @@ aliases:
 ```sh
 npm install -g @nozomiishii/pm
 # or
-bunx @nozomiishii/pm
+npx @nozomiishii/pm
 ```
 
 ## ビルド
@@ -26,12 +26,12 @@ pnpm -F @nozomiishii/pm build
 ```
 
 - TypeScript を単一の Node.js 互換 JS にバンドルする
-- Bun 固有の `import ... with { type: "text" }` もバンドル時にインライン化されるため、Node.js で動作する
-- ソースにシバンはなく、npm が bin ラッパーを生成する
+- `.ascii`・`.zsh` のテキスト import も tsdown がバンドル時にインライン化するため、Node.js で動作する
+- ソースにシバンはなく、tsdown の `lib` ビルドが `#!/usr/bin/env node` を先頭に付与する
 
 ## Trusted Publishers の設定値
 
-`https://www.npmjs.com/package/@nozomiishii/pm/access` で設定する本リポジトリ固有の値（共通項目と初回手順は [ライブラリ公開（brain）](https://github.com/nozomiishii/brain/blob/main/brain/main/%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E5%85%AC%E9%96%8B.md) を参照）：
+[npmjs.com のアクセス設定](https://www.npmjs.com/package/@nozomiishii/pm/access) に登録する本リポジトリ固有の値は次の通り。
 
 | 項目 | 値 |
 | --- | --- |
@@ -45,5 +45,5 @@ pnpm -F @nozomiishii/pm build
 release-please → リリース作成 → npm-publish ジョブ実行 → pnpm --dir apps/cli publish --no-git-checks
 ```
 
-- `.npmrc` は用意しない（pnpm の OIDC は `ACTIONS_ID_TOKEN_REQUEST_*` のみ参照する）
-- `publishConfig`（`access: "public"`・`provenance: true`）は `apps/cli/package.json` に記述し、CI の publish コマンドにフラグは付けない
+- pnpm の OIDC は `ACTIONS_ID_TOKEN_REQUEST_*` のみ参照するため、`.npmrc` は用意しない
+- `publishConfig`（`access: "public"`・`provenance: true`）は `apps/cli/package.json` に記述し、CI の publish コマンドで `--access` や `--provenance` を重複指定しない

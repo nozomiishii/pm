@@ -38,7 +38,7 @@ sudo pacman -S fzf
 curl -fsSL https://raw.githubusercontent.com/nozomiishii/pm/main/install.sh | bash
 ```
 
-The `pm` binary is downloaded to `~/.pm/bin/pm`, and the wrapper script that calls `pm` is placed at `~/.pm/pm.zsh`. The `.zshrc` configuration is added automatically.
+The `pm` binary is downloaded to `${XDG_BIN_HOME:-$HOME/.local/bin}/pm`, and the shell wrapper is placed at `${XDG_CONFIG_HOME:-$HOME/.config}/pm/pm.zsh`. The `.zshrc` configuration is added automatically.
 
 Restart your terminal or run `source ~/.zshrc` to start using pm.
 
@@ -48,7 +48,7 @@ Restart your terminal or run `source ~/.zshrc` to start using pm.
 mise use -g github:nozomiishii/pm
 ```
 
-Add the following to your `~/.zshrc` (after `mise activate zsh` and `compinit`):
+Add the following to your `~/.zshrc` after `mise activate zsh` and `compinit`:
 
 ```sh
 eval "$(pm init zsh)"
@@ -60,7 +60,7 @@ eval "$(pm init zsh)"
 npm install -g @nozomiishii/pm
 ```
 
-Add the following to your `~/.zshrc` (after `compinit`):
+Add the following to your `~/.zshrc` after `compinit`:
 
 ```sh
 eval "$(pm init zsh)"
@@ -72,39 +72,21 @@ eval "$(pm init zsh)"
 pm uninstall
 ```
 
-Removes the binary, config files, and `.zshrc` entries.
+Removes the binary, config files, and `.zshrc` entries added by `install.sh`. If you installed via `mise` or `npm`, uninstall with that tool and remove `eval "$(pm init zsh)"` from `~/.zshrc`.
 
 ## Usage
 
-### pm --help
+| Command | Description |
+| --- | --- |
+| `pm` | Open the fzf picker and jump to a project |
+| `pm cd <name>` | Jump to a project by name |
+| `pm ls` | List project names |
 
-```text
-Usage: pm [options] [command]
-
-Commands:
-  cd [name]                    Jump to a project (fzf if no name given)
-  init <shell>                 Print shell integration script (zsh)
-  ls                           List project names
-  logo                         Display the pm logo
-  uninstall                    Uninstall pm from your system
-
-Options:
-  --config <path>              Path to projects.json (or PM_CONFIG)
-  --help                       Show this help
-  --version                    Show version
-
-Running `pm` without a command opens the fzf picker.
-```
-
-```sh
-pm --help
-```
-
-![pm --help](demo/pm-help.gif)
+Run `pm --help` for all commands and options.
 
 ### pm
 
-Opens fzf picker and jumps to the selected project.
+Opens the fzf picker and jumps to the selected project.
 
 ```sh
 pm
@@ -141,8 +123,8 @@ The installer configures `.zshrc` automatically. For manual setup, add the follo
 export PM_CONFIG="$HOME/path/to/projects.json"
 
 # Required
-export PATH="$HOME/.pm/bin:$PATH"
-source "$HOME/.pm/pm.zsh"
+export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
+source "${XDG_CONFIG_HOME:-$HOME/.config}/pm/pm.zsh"
 ```
 
 ### PM_CONFIG
@@ -163,7 +145,7 @@ pm --config ./projects.json ls
 
 ### Shell wrapper (`pm init zsh` / `pm.zsh`)
 
-The `pm` binary runs as a separate process, so `cd` inside the binary cannot change the calling shell's directory. The shell function loaded by `eval "$(pm init zsh)"` (or `source "$HOME/.pm/pm.zsh"` when installed via `install.sh`) runs `cd` in the current shell when the binary outputs a directory path.
+The `pm` binary runs as a separate process, so `cd` inside the binary cannot change the calling shell's directory. The shell function loaded by `eval "$(pm init zsh)"` or `source "${XDG_CONFIG_HOME:-$HOME/.config}/pm/pm.zsh"` runs `cd` in the current shell when the binary outputs a directory path.
 
 ```sh
 # What pm.zsh does (simplified)
@@ -180,14 +162,7 @@ This mechanism also provides tab completion for project names.
 
 ### Raycast extension (macOS)
 
-A minimal local Raycast extension is included under [apps/raycast/](./apps/raycast) to search `enabled: true` projects from `projects.json` and open them with `grok-build --classic`.
-
-```sh
-pnpm install
-pnpm raycast:register
-```
-
-With Raycast running, this registers the extension via CLI without using the `Import Extension` UI. See [apps/raycast/README.md](apps/raycast/README.md) for preferences and details.
+A local Raycast extension to search `projects.json` and open projects with `grok-build --classic` is included; see [apps/raycast/README.md](apps/raycast/README.md) (Japanese) for setup and preferences.
 
 ### Launch with a Ghostty keybind
 
