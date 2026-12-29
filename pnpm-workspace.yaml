@@ -2,10 +2,14 @@ packages:
   - "apps/*"
 
 allowBuilds:
-  "@swc/core": true
   esbuild: true
   unrs-resolver: true
 
 # 自前パッケージは待たず即取り込みたいので除外する。
 minimumReleaseAgeExclude:
   - "@nozomiishii/*"
+
+# ロックファイルから消えたパッケージの許可設定を自動で削除する
+permissions:
+  unused: prune
+  rules: {}
