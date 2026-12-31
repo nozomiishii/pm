@@ -27,6 +27,7 @@
     "lint": "pnpm -r lint",
     "lint:fix": "pnpm -r lint:fix",
     "lint:md": "pnpm remark .",
+    "lint:secret": "secretlint \"**/*\"",
     "logo:colorize": "pnpm -F @nozomiishii/pm run logo:colorize",
     "oxfmt": "oxfmt",
     "raycast:register": "pnpm -F ./apps/raycast register",
@@ -37,9 +38,10 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@nozomiishii/config": "1.5.0",
+    "@nozomiishii/config": "1.6.0",
     "oxfmt": "0.84.0",
-    "remark-cli": "12.0.1"
+    "remark-cli": "12.0.1",
+    "secretlint": "15.5.0"
   },
   "devEngines": {
     "packageManager": {
