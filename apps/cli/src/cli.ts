@@ -223,7 +223,7 @@ async function main() {
   }
 
   const raw = await readFile(filePath, "utf-8");
-  const allProjects: Project[] = JSON.parse(raw) as Project[];
+  const allProjects = JSON.parse(raw) as Project[];
 
   switch (args.subcommand) {
     case "cd": {
