@@ -19,7 +19,7 @@ permissions: {}
 jobs:
   release-please:
     permissions: {}
-    uses: nozomiishii/config/.github/workflows/release-please.yaml@b1a8fd07cbda6793bd33a389dc1fe55ea2af0706 # v1.6.0
+    uses: nozomiishii/config/.github/workflows/_release-please.yaml@9360725a2c902a80f857fa7d2168ebdf279a1da9 # v1.7.0
     secrets:
       OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
